@@ -52,7 +52,7 @@ class SceneView(ctx: Context) : View(ctx), SensorEventListener {
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { if (!fitted || ow == 0) fit() }
     fun sx(x: Double) = panX + x.toFloat() * zoom; fun sy(y: Double) = panY + y.toFloat() * zoom
     fun tx(x: Float) = ((x - panX) / zoom).toDouble(); fun ty(y: Float) = ((y - panY) / zoom).toDouble()
-    private val tol get() = density / zoom
+    private val tol: Double get() = (density / zoom).toDouble()
 
     // ---------------------------------------------------------------- loop (runtime & simulasi demo)
     private fun ensureLoop() {
