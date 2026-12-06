@@ -1,3 +1,4 @@
+import java.util.Base64
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 
 val gameId = (project.findProperty("gameId") as String?) ?: "id.virelia"
@@ -19,7 +20,7 @@ android {
             val b64 = System.getenv("KEYSTORE_B64")
             if (!b64.isNullOrBlank()) {
                 val f = layout.buildDirectory.file("release.jks").get().asFile
-                f.parentFile.mkdirs(); f.writeBytes(java.util.Base64.getDecoder().decode(b64.trim()))
+                f.parentFile.mkdirs(); f.writeBytes(Base64.getDecoder().decode(b64.trim()))
                 storeFile = f; storePassword = System.getenv("KEYSTORE_PASSWORD"); keyAlias = System.getenv("KEY_ALIAS"); keyPassword = System.getenv("KEY_PASSWORD")
             }
         }
