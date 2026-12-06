@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="virelia_art_px">2dp</dimen>
+    <dimen name="virelia_icon">32dp</dimen>
+    <dimen name="virelia_control_h">48dp</dimen>
+    <dimen name="virelia_top_bar">48dp</dimen>
+    <dimen name="virelia_tool_bar">48dp</dimen>
+    <dimen name="virelia_bottom_nav">56dp</dimen>
+    <dimen name="virelia_sheet_peek">96dp</dimen>
+    <dimen name="virelia_sheet_half_pct">50dp</dimen>
+    <dimen name="virelia_sheet_full_pct">92dp</dimen>
+    <dimen name="virelia_token_palette_h">56dp</dimen>
+    <dimen name="virelia_composer_row">48dp</dimen>
+    <dimen name="virelia_side_dock_landscape">320dp</dimen>
+    <dimen name="virelia_inspector_w">320dp</dimen>
+    <dimen name="virelia_status_bar">24dp</dimen>
+    <dimen name="virelia_touch_target_min">48dp</dimen>
+    <dimen name="virelia_touch_target_comfort">56dp</dimen>
+    <dimen name="virelia_edge_gutter">12dp</dimen>
+    <dimen name="virelia_space_xxs">2dp</dimen>
+    <dimen name="virelia_space_xs">4dp</dimen>
+    <dimen name="virelia_space_sm">8dp</dimen>
+    <dimen name="virelia_space_md">12dp</dimen>
+    <dimen name="virelia_space_lg">16dp</dimen>
+    <dimen name="virelia_space_xl">24dp</dimen>
+    <dimen name="virelia_space_xxl">32dp</dimen>
+</resources>
