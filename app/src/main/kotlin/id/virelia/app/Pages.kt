@@ -44,7 +44,7 @@ fun Context.homePage(host: Host, refresh: () -> Unit): View {
     if (ps.isEmpty()) col.addView(emptyState("ic_folder", "Belum ada proyek", "Buat proyek pertama Anda di atas"))
     for (n in ps) col.addView(row(hbar(IconView(this, "ic_folder", Theme.text2), txt(n, 15f, Theme.text, true).also { it.layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f) },
         iconBtn("ic_delete", "Hapus proyek $n") { android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Hapus proyek $n?").setPositiveButton("Hapus") { _, _ -> Session.delete(n); refresh() }.setNegativeButton("Batal", null).show() }), { host.openProject(n) }))
-    col.addView(header("Pengaturan")); col.addView(toggle("Tema High-Contrast", Session.hc) { Session.setHc(it); refresh() }); col.addView(toggle("Kurangi gerak", Session.reduceMotion) { Session.setReduce(it) })
+    col.addView(header("Pengaturan")); col.addView(toggle("Tema High-Contrast", Session.hc) { Session.applyHc(it); refresh() }); col.addView(toggle("Kurangi gerak", Session.reduceMotion) { Session.setReduce(it) })
     return ScrollView(this).apply { setBackgroundColor(Theme.bg); addView(col) }
 }
 
@@ -160,7 +160,7 @@ fun Context.virePage(host: Host, st: VireState, refresh: () -> Unit): View {
 // ======================================================================= PENGATURAN / VERSI / EKSPOR
 fun Context.settingsPage(host: Host, refresh: () -> Unit): View {
     val p = Session.project!!; val store = Session.store!!; val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), dp(4), dp(12), dp(24)) }
-    col.addView(header("Tampilan")); col.addView(toggle("Tema High-Contrast", Session.hc) { Session.setHc(it); refresh() }); col.addView(toggle("Kurangi gerak (animasi 0 ms)", Session.reduceMotion) { Session.setReduce(it) })
+    col.addView(header("Tampilan")); col.addView(toggle("Tema High-Contrast", Session.hc) { Session.applyHc(it); refresh() }); col.addView(toggle("Kurangi gerak (animasi 0 ms)", Session.reduceMotion) { Session.setReduce(it) })
     col.addView(header("Memori")); col.addView(MemView(this))
     col.addView(row(hbar(txt("Budget memori: ${Session.memBudgetMb} MB", 14f).also { it.layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f) }, IconView(this, "ic_chevron_right")), { choose("Budget", listOf("128 MB", "256 MB", "512 MB", "1024 MB")) { i -> Session.memBudgetMb = listOf(128, 256, 512, 1024)[i]; Session.prefs.edit().putInt("budget", Session.memBudgetMb).apply(); refresh() } }))
     col.addView(header("Versi proyek (berbasis berkas)"))
