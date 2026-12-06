@@ -25,7 +25,7 @@ object Session {
     val root get() = File(app.filesDir, "projects").also { it.mkdirs() }
 
     fun init(ctx: Context) { app = ctx.applicationContext; Theme.ctx = app; hc = prefs.getBoolean("hc", false); reduceMotion = prefs.getBoolean("reduce", false); memBudgetMb = prefs.getInt("budget", 256); Atlas.init(app, hc) }
-    fun setHc(v: Boolean) { hc = v; prefs.edit().putBoolean("hc", v).apply(); Atlas.setTheme(app, v); changed() }
+    fun applyHc(v: Boolean) { hc = v; prefs.edit().putBoolean("hc", v).apply(); Atlas.setTheme(app, v); changed() }
     fun setReduce(v: Boolean) { reduceMotion = v; prefs.edit().putBoolean("reduce", v).apply() }
     fun ms(d: Int) = if (reduceMotion) 0 else d
 
