@@ -266,7 +266,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - uses: android-actions/setup-android@v3
+      - name: Siapkan Android SDK (bawaan runner)
+        run: |
+          export ANDROID_HOME="${'$'}{ANDROID_HOME:-${'$'}ANDROID_SDK_ROOT}"
+          yes | "${'$'}ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "${'$'}ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.14.3 }
       - name: Build APK (debug, siap pasang)
